@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sousas Salgados — Cardápio</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#lista">Pular para o cardápio</a>
+
+  <header class="topo">
+    <div class="topo__marca">
+      <h1 id="nomeLoja">Sousas Salgados</h1>
+      <p class="topo__sub" id="subtitulo">Salgados e encomendas</p>
+    </div>
+    <button type="button" class="btn-carrinho" id="btnCarrinho"
+            aria-label="Abrir carrinho de compras">
+      Carrinho
+      <span class="contador" id="contadorItens" aria-live="polite">0</span>
+    </button>
+  </header>
+
+  <section class="faixa" id="faixaInfo" aria-live="polite">
+    <span id="infoHorario"></span>
+    <span id="infoEndereco"></span>
+  </section>
+
+  <main class="conteudo">
+    <div class="campo campo--busca">
+      <label for="busca">Buscar produto</label>
+      <input id="busca" type="search" placeholder="Ex.: coxinha, empada">
+    </div>
+
+    <nav class="chips" id="chips" aria-label="Filtrar por categoria"></nav>
+
+    <p class="aviso" id="aviso" role="status" aria-live="polite" hidden></p>
+
+    <section id="lista" class="grade" aria-live="polite">
+      <p class="vazio">Carregando cardápio…</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><strong id="rodapeLoja">Sousas Salgados</strong></p>
+    <p id="rodapeEndereco"></p>
+    <p><a id="linkWhats" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+  </footer>
+
+  <!-- Painel do carrinho -->
+  <div class="fundo" id="fundo" hidden></div>
+
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="tituloCarrinho">
+    <div class="drawer__cabeca">
+      <h2 id="tituloCarrinho">Seu pedido</h2>
+      <button type="button" class="btn-fechar" id="btnFechar"
+              aria-label="Fechar carrinho">Fechar</button>
+    </div>
+
+    <div class="drawer__corpo">
+      <ul class="itens" id="itensCarrinho"></ul>
+      <p class="vazio" id="carrinhoVazio">Seu carrinho está vazio.</p>
+
+      <div class="resumo">
+        <p><span>Subtotal</span> <strong id="subtotal">R$ 0,00</strong></p>
+        <p id="linhaTaxa" hidden><span>Entrega</span> <strong id="taxa">R$ 0,00</strong></p>
+        <p class="resumo__total"><span>Total</span> <strong id="total">R$ 0,00</strong></p>
+      </div>
+
+      <form id="formPedido" novalidate>
+        <fieldset class="opcoes">
+          <legend>Como você quer receber?</legend>
+          <label class="opcao">
+            <input type="radio" name="tipo" value="entrega" checked>
+            <span>Entrega</span>
+          </label>
+          <label class="opcao">
+            <input type="radio" name="tipo" value="retirada">
+            <span>Retirada</span>
+          </label>
+        </fieldset>
+
+        <div class="campo">
+          <label for="nome">Seu nome *</label>
+          <input id="nome" autocomplete="name" required>
+        </div>
+
+        <div class="campo">
+          <label for="whatsapp">WhatsApp *</label>
+          <input id="whatsapp" inputmode="numeric" autocomplete="tel"
+                 placeholder="31988887777" required>
+        </div>
+
+        <div class="campo" id="campoEndereco">
+          <label for="endereco">Endereço de entrega</label>
+          <input id="endereco" autocomplete="street-address"
+                 placeholder="Rua, número, complemento">
+        </div>
+
+        <div class="campo" id="campoBairro">
+          <label for="bairro">Bairro</label>
+          <select id="bairro"></select>
+        </div>
+
+        <div class="campo">
+          <label for="observacao">Observação</label>
+          <textarea id="observacao" rows="2"
+                    placeholder="Ex.: sem cebola, ponto da massa"></textarea>
+        </div>
+
+        <p class="aviso aviso--erro" id="erroForm" role="alert" hidden></p>
+
+        <button type="submit" class="btn-primario" id="btnFinalizar">
+          Finalizar pedido
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
